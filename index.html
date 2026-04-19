@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة حب رومانسية</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            color: #333;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 20%;
+        }
+        .floating-heart {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: float 5s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+        #surprise {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 1.5em;
+            background-color: pink;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>أحبك</h1>
+    <p id="message" style="display: none;">أنت النور في حياتي، أحبك بكل قلبي.</p>
+    <button id="surprise">مفاجأة</button>
+    <audio autoplay loop>
+        <source src="data:audio/mpeg;base64,//NExAA..." type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        document.getElementById('surprise').onclick = function() {
+            const password = prompt('أدخل كلمة المرور:');
+            if (password === 'حب') {
+                document.getElementById('message').style.display = 'block';
+                alert('مفاجأة!');
+            } else {
+                alert('كلمة المرور خاطئة!');
+            }
+        };
+
+        // Floating hearts
+        for (let i = 0; i < 30; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
